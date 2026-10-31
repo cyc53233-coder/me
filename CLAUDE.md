@@ -1,6 +1,6 @@
 # cyc53233-coder/me
 
-핫딜 큐레이션 사이트(저장소 루트·`v2/`)와 **생활비 가계부**(`ledger/`)가 한 저장소에 있다. 두 배포 대상이 서로 다른 주소로 나가므로 섞지 않는다.
+핫딜 큐레이션 사이트(저장소 루트·`v2/`), **생활비 가계부**(`ledger/`), **공공 아이디어 허브**(`idea-hub/`)가 한 저장소에 있다. 배포 대상이 서로 다른 주소로 나가므로 섞지 않는다.
 
 ## 배포 지도
 
@@ -9,6 +9,7 @@
 | 저장소 루트 정적 사이트 | `cyc53233-coder.github.io/me/` | `main` 푸시 → GitHub Pages 자동 |
 | 저장소 루트 정적 사이트 (같은 내용) | `todays-hotdeal.pickuping.workers.dev` | `main` 푸시 → **Cloudflare 대시보드가 저장소를 직접 감시**(Workers Builds) → `npx wrangler deploy` (`wrangler.jsonc` · `.assetsignore`) |
 | **가계부** `ledger/` | 같은 Pages 주소의 `/me/ledger/` | 위와 동일 |
+| **아이디어 허브** `idea-hub/` | 같은 Pages 주소의 `/me/idea-hub/` | 위와 동일. 도구 등록은 이슈 폼 → `hub.yml` 이 `idea-hub/data/tools.js` 에 커밋 (안내: `idea-hub/README.md`) |
 | 가계부 (선택) | `dani-yongcheol.web.app` | `main`의 `ledger/**` 푸시 → `firebase-hosting.yml` |
 
 **Workers 배포는 `.github/workflows/cloudflare.yml`이 하지 않는다.** 2026-09-20에 Cloudflare 대시보드로 저장소를 직접 연결했고(프로젝트 `todays-hotdeal` · Deploy command `npx wrangler deploy` · Root `/` · 작업 브랜치 빌드 꺼짐), 그쪽이 `main`을 감시해 배포한다. 그래서 `cloudflare.yml`은 시크릿이 없는 채로 **매 `main` 푸시마다 "건너뜀"으로 초록 종료한다 — 알려진 정상 상태다.** 시크릿을 넣으면 두 경로가 같은 워커에 배포하므로 넣지 말 것. 대시보드 프로젝트 이름과 `wrangler.jsonc`의 `name`이 다르면 배포가 이름 불일치로 실패한다.
