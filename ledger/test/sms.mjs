@@ -118,8 +118,8 @@ console.log((okSingle ? "PASS" : "FAIL"), "단일 문자는 1개 ->", single.ite
   const chk = (name, ok, extra="") => { if (!ok) fail++; console.log((ok ? "PASS" : "FAIL"), "CSV:", name, extra); };
   chk("첨부 11행·오류 0", r.rows.length === 11 && r.errors.length === 0, r.rows.length + "/" + r.errors.length);
   chk("입금 3·지출 8", r.rows.filter(x => x.type === "income").length === 3 && r.rows.filter(x => x.type === "expense").length === 8);
-  chk("쉼표 없는 이름 그대로", r.rows[4].memo === "오꾸밥" && r.rows[4].amount === 14900);
-  chk("괄호 포함 내용", r.rows[2].memo === "네이버 쇼핑 (고기)");
+  chk("쉼표 없는 이름 그대로", r.rows[4].memo === "예시김밥" && r.rows[4].amount === 12000);
+  chk("괄호 포함 내용", r.rows[2].memo === "가상마트 (과일)");
   const tricky = '\uFEFF"금액(원)","날짜","구분","내용","누가"\r\n"1,500","2026-09-05","지출","김치, 500g ""특가""","같이"\r\n"x","2026-09-06","지출","깨진 금액","나"\r\n"1000","20260907","입금","깨진 날짜","나"\r\n';
   const t2 = parseCsv(tricky);
   chk("BOM·CRLF·열 순서 무관", t2.rows.length === 1 && t2.rows[0].amount === 1500 && t2.rows[0].date === "2026-09-05");
